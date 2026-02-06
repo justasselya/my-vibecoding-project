@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casual.com - Регистрация</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a; /* Темный фон вокруг карточки как на скрине */
+        }
+        .mono-text {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Кастомный цвет для ссылки и круга */
+        .text-accent-pink { color: #f268b0; }
+        .bg-circle-pink { background-color: #f7b9d7; }
+        .bg-main { background-color: #fff4f4; }
+        
+        /* Стили для инпутов, чтобы были только нижние границы */
+        input:focus {
+            outline: none;
+            border-bottom-color: #000;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Основной контейнер карточки -->
+    <main class="bg-main w-full max-w-6xl rounded-[40px] overflow-hidden flex flex-col md:flex-row min-h-[700px] shadow-2xl">
+        
+        <!-- Левая часть: Логотип и Иллюстрация -->
+        <div class="w-full md:w-1/2 p-8 md:p-16 flex flex-col relative overflow-hidden">
+            <!-- Логотип -->
+            <div class="mono-text text-2xl font-medium mb-12 relative z-10">
+                casual.com
+            </div>
+
+            <!-- Иллюстрация (Круг и Персонаж) -->
+            <div class="flex-grow flex items-center justify-center relative">
+                <!-- Розовый круг -->
+                <div class="absolute w-[300px] h-[300px] sm:w-[450px] sm:h-[450px] bg-circle-pink rounded-full -translate-x-4"></div>
+                
+                <!-- Заглушка для персонажа (используем качественное фото или иллюстрацию) -->
+                <!-- В реальном проекте здесь будет <img src="character.png"> -->
+                <img src="https://img.freepik.com/free-psd/3d-illustration-person-with-glasses_23-2149436185.jpg" 
+                     alt="Character illustration" 
+                     class="relative z-10 w-full max-w-[450px] object-contain transform scale-110">
+            </div>
+        </div>
+
+        <!-- Правая часть: Форма -->
+        <div class="w-full md:w-1/2 p-8 md:p-16 flex flex-col justify-center bg-white md:bg-transparent">
+            <div class="max-w-md mx-auto w-full">
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-10">
+                    Create your account
+                </h1>
+
+                <form class="space-y-8" onsubmit="event.preventDefault()">
+                    <!-- Поле Имя -->
+                    <div class="flex flex-col">
+                        <label for="name" class="text-gray-700 font-medium mb-1">Name</label>
+                        <input type="text" id="name" name="name" 
+                               class="bg-transparent border-b border-gray-400 py-2 transition-colors focus:border-black">
+                    </div>
+
+                    <!-- Поле Email -->
+                    <div class="flex flex-col">
+                        <label for="email" class="text-gray-700 font-medium mb-1">Email</label>
+                        <input type="email" id="email" name="email" 
+                               class="bg-transparent border-b border-gray-400 py-2 transition-colors focus:border-black">
+                    </div>
+
+                    <!-- Поле Пароль -->
+                    <div class="flex flex-col">
+                        <label for="password" class="text-gray-700 font-medium mb-1">Password</label>
+                        <input type="password" id="password" name="password" 
+                               class="bg-transparent border-b border-gray-400 py-2 transition-colors focus:border-black">
+                    </div>
+
+                    <!-- Кнопки -->
+                    <div class="pt-6 space-y-4">
+                        <button type="submit" 
+                                class="w-full bg-black text-white py-4 rounded-2xl font-semibold text-lg hover:bg-gray-800 transition-all">
+                            Create Account
+                        </button>
+
+                        <button type="button" 
+                                class="w-full flex items-center justify-center gap-3 bg-transparent border border-gray-300 py-4 rounded-2xl font-medium text-lg hover:bg-gray-50 transition-all">
+                            <img src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" alt="Google" class="w-6 h-6">
+                            Sign up with Google
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Футер формы -->
+                <p class="mt-8 text-lg font-medium text-gray-900">
+                    Already have an account? 
+                    <a href="#" class="text-accent-pink hover:underline">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
